@@ -3,16 +3,29 @@ import { describe, expect, test } from "bun:test";
 import { minimaxProvider } from "../../../../src/models/providers/minimax";
 import { minimaxCnProvider } from "../../../../src/models/providers/minimax-cn";
 
-const MODELS = ["MiniMax-M3", "MiniMax-M2.7"] as const;
+const MODELS = ["MiniMax-M3", "MiniMax-M4", "MiniMax-M2.7"] as const;
 
 describe("minimaxProvider", () => {
-  test("exposes the OpenAI-compatible global endpoint and the M3/M2.7 models", () => {
+  test("exposes the OpenAI-compatible global endpoint and the advertised models", () => {
     const provider = minimaxProvider();
     const models = provider.getModels();
 
     expect(provider.id).toBe("minimax");
     expect(provider.baseUrl).toBe("https://api.minimax.io/v1");
     expect(models.map((model) => model.id).sort()).toEqual([...MODELS].sort());
+
+    const m4 = models.find((model) => model.id === "MiniMax-M4");
+    expect(m4?.contextWindow).toBe(1000000);
+    expect(m4?.maxTokens).toBe(262144);
+    expect(m4?.thinkingLevelMap).toEqual({
+      off: null,
+      minimal: null,
+      low: "low",
+      medium: "medium",
+      high: "high",
+      xhigh: "xhigh",
+      max: "max",
+    });
 
     const m3 = models.find((model) => model.id === "MiniMax-M3");
     expect(m3).toBeDefined();

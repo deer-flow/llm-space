@@ -59,6 +59,28 @@ export const MINIMAX_MODELS = {
       thinkingFormat: "deepseek",
     },
   } satisfies Model<"openai-completions">,
+  "MiniMax-M4": {
+    id: "MiniMax-M4",
+    provider: "minimax",
+    name: "MiniMax-M4",
+    api: "openai-completions",
+    baseUrl: OPENAI_BASE_URL,
+    reasoning: true,
+    thinkingLevelMap: {
+      off: null,
+      minimal: null,
+      low: "low",
+      medium: "medium",
+      high: "high",
+      xhigh: "xhigh",
+      max: "max",
+    },
+    input: ["text", "image"],
+    cost: { input: 0.8, output: 3.1, cacheRead: 0.05, cacheWrite: 0 },
+    contextWindow: 1000000,
+    maxTokens: 262144,
+    compat: { supportsReasoningEffort: true },
+  } satisfies Model<"openai-completions">,
   "MiniMax-M2.7": {
     id: "MiniMax-M2.7",
     provider: "minimax",
@@ -87,6 +109,11 @@ export const MINIMAX_MODELS = {
  * the China OpenAI-compatible endpoint (`https://api.minimaxi.com/v1`).
  */
 export const MINIMAX_CN_MODELS = {
+  "MiniMax-M4": {
+    ...MINIMAX_MODELS["MiniMax-M4"],
+    provider: "minimax-cn",
+    baseUrl: OPENAI_BASE_URL_CN,
+  } satisfies Model<"openai-completions">,
   "MiniMax-M3": {
     ...MINIMAX_MODELS["MiniMax-M3"],
     provider: "minimax-cn",
