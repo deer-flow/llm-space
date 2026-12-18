@@ -92,6 +92,15 @@ export const MCP_RECOMMENDATIONS: McpRecommendation[] = [
   },
   {
     draft: {
+      name: "Health Vietnam",
+      transport: "streamableHttp",
+      url: "https://healthvietnam.com/mcp",
+    },
+    setupHint:
+      "Query bilingual WHO Asia-Pacific clinical calculators, medical guides, and nutrition tools with no account required. Informational reference only; do not send identifiable patient data (PHI).",
+  },
+  {
+    draft: {
       name: "Playwright",
       transport: "stdio",
       command: "npx",
